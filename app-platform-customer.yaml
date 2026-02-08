@@ -1,0 +1,49 @@
+# Template for customer instance deployment
+# This YAML is generated dynamically by the provisioning API
+# and deployed for each new customer
+
+name: openclaw-customer-${CUSTOMER_ID}
+slug: openclaw-customer-${CUSTOMER_ID}
+
+services:
+  - name: gateway
+    image: alpine/openclaw:latest
+    http_port: 18789
+    instance_count: 1
+    instance_size_slug: basic-xs
+
+    log_destinations:
+      - name: platform_logs
+        type: papertrail
+
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 30
+      period_seconds: 60
+      timeout_seconds: 10
+      success_threshold: 1
+      failure_threshold: 5
+
+    envs:
+      - key: ANTHROPIC_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: TELEGRAM_BOT_TOKEN
+        scope: RUN_TIME
+        type: SECRET
+      - key: TELEGRAM_CHAT_ID
+        scope: RUN_TIME
+        type: SECRET
+      - key: CUSTOMER_ID
+        scope: RUN_TIME
+        value: ${CUSTOMER_ID}
+      - key: NODE_ENV
+        scope: RUN_TIME
+        value: production
+
+routes:
+  - path: /
+    component:
+      name: gateway
+
+databases: []

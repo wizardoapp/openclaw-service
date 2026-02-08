@@ -1,0 +1,55 @@
+name: openclaw-provisioning-api
+slug: openclaw-provisioning-api
+static_sites: []
+services:
+  - name: api
+    github:
+      repo: your-username/seobinary-openclaw-service
+      branch: main
+      deploy_on_push: true
+    source_dir: ./provisioning-api
+    build_command: npm install
+    run_command: npm start
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: basic-xs
+    log_destinations:
+      - name: platform_logs
+        type: papertrail
+    health_check:
+      http_path: /health
+      initial_delay_seconds: 30
+      period_seconds: 60
+      timeout_seconds: 10
+      success_threshold: 1
+      failure_threshold: 3
+    envs:
+      - key: NODE_ENV
+        scope: RUN_TIME
+        value: production
+      - key: PORT
+        scope: RUN_TIME
+        value: "3000"
+      - key: DIGITALOCEAN_API_TOKEN
+        scope: RUN_TIME
+        type: SECRET
+      - key: SUPABASE_URL
+        scope: RUN_TIME
+        value: ""
+      - key: SUPABASE_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: CORS_ORIGIN
+        scope: RUN_TIME
+        value: "https://yourdomain.com,https://www.yourdomain.com"
+      - key: LOG_LEVEL
+        scope: RUN_TIME
+        value: info
+
+routes:
+  - path: /health
+    component:
+      name: api
+      instance_count: 1
+
+databases: []

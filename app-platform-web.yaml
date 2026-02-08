@@ -1,0 +1,31 @@
+name: openclaw-web
+slug: openclaw-web
+static_sites:
+  - name: web
+    github:
+      repo: your-username/seobinary-openclaw-service
+      branch: main
+      deploy_on_push: true
+    source_dir: ./openclaw-web
+    build_command: npm run build
+    output_dir: .next
+    routes:
+      - path: /
+        component:
+          name: web
+      - path: /onboard
+        component:
+          name: web
+      - path: /dashboard
+        component:
+          name: web
+    envs:
+      - key: NEXT_PUBLIC_API_URL
+        scope: BUILD_TIME
+        value: https://api.yourdomain.com
+      - key: NODE_ENV
+        scope: BUILD_TIME
+        value: production
+
+services: []
+databases: []

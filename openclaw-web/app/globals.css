@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1890ff;
+  --success: #52c41a;
+  --error: #f5222d;
+  --warning: #faad14;
+  --info: #1890ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: 'rnum';
+}
+
+/* Ant Design overrides */
+.ant-btn-primary {
+  @apply font-medium;
+}
+
+.ant-form-item-label > label {
+  @apply font-medium;
+}
+
+.ant-card {
+  @apply rounded-lg;
+}
+
+/* Smooth transitions */
+a {
+  @apply transition-colors duration-200;
+}
+
+button {
+  @apply transition-all duration-200;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  body {
+    @apply bg-white;
+  }
+}
